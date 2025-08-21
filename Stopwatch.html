@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="stopwatch.style.css">
+</head>
+<body>
+    <div class="container">
+<h1 id="display"> 00:00:00:00</h1>
+    <div class="btns">
+        <button id="start" onclick="startBtn()">Start</button>
+        <button id="reset" onclick="resetBtn()">Reset</button>
+    <button id="stop"  onclick="stopBtn()">Stop</button>
+</div>
+</div>
+    <script>
+        let hr=0;
+        let min=0;
+        let sec=0;
+        let ms=0;
+        let start=document.getElementById("start");
+        let stop=document.getElementById("stop");
+        let reset=document.getElementById("reset");
+        let display=document.getElementById("display");
+        let timer;
+        let isRuning=false;
+        function startBtn(){
+           
+            if(!isRuning){
+                isRuning=true;
+                timer=setInterval(()=>{
+                    ms++;
+                    if(ms>=100){
+                        ms=0;
+                        sec++;
+                    }
+                    if(sec>=60){
+                        sec=0;
+                        min++;
+                    }
+                    if(min>=60){
+                        min=0;
+                        hr++;
+                    }
+                    updateDisplay();
+                },10);
+              
+            }
+
+        }
+        function stopBtn(){
+            clearInterval(timer);
+            isRuning=false;
+            updateDisplay();
+        }
+        function resetBtn(){
+            clearInterval(timer);
+            isRuning=false;
+             hr=0;
+             min=0;
+             sec=0;
+             ms=0;
+            updateDisplay();
+        }
+        function updateDisplay(){
+            let h=hr<10?"0"+hr:hr;
+            let m=min<10?"0"+min:min;
+            let s=sec<10?"0"+sec:sec;
+            let milli=ms<10?"0"+ms:ms;
+            display.innerHTML=`${h}:${m}:${s}:${milli}`
+        }
+    </script>
+</body>
+</html>
